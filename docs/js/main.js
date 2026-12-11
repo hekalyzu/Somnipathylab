@@ -28,19 +28,104 @@ function describeScale(val, type) {
   return `${n} / 10 (Sangat Tinggi)`;
 }
 
+// Animasi count-up angka persentase
+function animateNumber(el, target, suffix = "%", duration = 850) {
+  if (!el) return;
+  const startTime = performance.now();
+  const safeTarget = Math.max(0, Math.round(target));
+
+  function tick(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(safeTarget * eased);
+    el.textContent = `${current}${suffix}`;
+    if (progress < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      el.textContent = `${safeTarget}${suffix}`;
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+// Pembulatan persentase 3 kelas agar totalnya selalu tepat 100%
+function normalizePercentages(probs) {
+  const keys = ["Tidak Ada", "Insomnia", "Sleep Apnea"];
+  const raw = keys.map((k) => Math.max(0, Number(probs[k] ?? 0)) * 100);
+  const sum = raw.reduce((a, b) => a + b, 0);
+
+  if (sum <= 0) {
+    return { "Tidak Ada": 100, "Insomnia": 0, "Sleep Apnea": 0 };
+  }
+
+  const scaled = raw.map((v) => (v / sum) * 100);
+  const floors = scaled.map((v) => Math.floor(v));
+  let remainder = 100 - floors.reduce((a, b) => a + b, 0);
+
+  const order = scaled
+    .map((v, i) => ({ i, frac: v - floors[i] }))
+    .sort((a, b) => b.frac - a.frac);
+
+  for (let idx = 0; idx < remainder; idx++) {
+    floors[order[idx % order.length].i] += 1;
+  }
+
+  return {
+    "Tidak Ada": floors[0],
+    "Insomnia": floors[1],
+    "Sleep Apnea": floors[2]
+  };
+}
+
+// Scroll-reveal halus dengan fallback aman
+function initScrollReveal() {
+  const items = document.querySelectorAll(".reveal");
+  if (items.length === 0) return;
+
+  if (!("IntersectionObserver" in window)) {
+    items.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  document.documentElement.classList.add("js-reveal");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+  );
+
+  items.forEach((el) => observer.observe(el));
+
+  // Fallback keamanan jika elemen berada di viewport awal
+  setTimeout(() => {
+    items.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) {
+        el.classList.add("is-visible");
+      }
+    });
+  }, 120);
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
-  // 1. Beranda: cek kesiapan sistem secara diam-diam tanpa mengekspos detail teknis
+  initScrollReveal();
+
   if (document.getElementById("systemStatusBadge")) {
     await checkSystemReadiness();
   }
 
-  // 2. Halaman Kuesioner
   const form = document.getElementById("screeningForm");
   if (form) {
     setupScreeningPage(form);
   }
 
-  // 3. Halaman Hasil
   if (document.getElementById("resultContent")) {
     renderResultPage();
   }
@@ -71,23 +156,33 @@ async function checkSystemReadiness() {
 
 function setupScreeningPage(form) {
   const alertBox = document.getElementById("validationAlert");
+  const submitBtn = document.getElementById("submitBtn");
   const kualitasSlider = document.getElementById("kualitasTidur");
   const kualitasBadge = document.getElementById("kualitasTidurBadge");
   const stresSlider = document.getElementById("tingkatStres");
   const stresBadge = document.getElementById("tingkatStresBadge");
 
-  const syncSliders = () => {
+  const popBadge = (el) => {
+    if (!el) return;
+    el.classList.remove("pop");
+    void el.offsetWidth;
+    el.classList.add("pop");
+  };
+
+  const syncSliders = (animate = false) => {
     if (kualitasSlider && kualitasBadge) {
       kualitasBadge.textContent = describeScale(kualitasSlider.value, "kualitas");
+      if (animate) popBadge(kualitasBadge);
     }
     if (stresSlider && stresBadge) {
       stresBadge.textContent = describeScale(stresSlider.value, "stres");
+      if (animate) popBadge(stresBadge);
     }
   };
 
-  if (kualitasSlider) kualitasSlider.addEventListener("input", syncSliders);
-  if (stresSlider) stresSlider.addEventListener("input", syncSliders);
-  syncSliders();
+  if (kualitasSlider) kualitasSlider.addEventListener("input", () => syncSliders(true));
+  if (stresSlider) stresSlider.addEventListener("input", () => syncSliders(true));
+  syncSliders(false);
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -104,11 +199,21 @@ function setupScreeningPage(form) {
       "Langkah Harian": document.getElementById("langkahHarian").value
     };
 
+    const originalLabel = submitBtn ? submitBtn.innerHTML : "Lihat Hasil Skrining";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span class="btn-spinner"></span> Menganalisis pola tidur...`;
+    }
+
     try {
       const agent = await loadAgent();
       const result = agent.analyze(rawInput);
 
       if (!result.success) {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalLabel;
+        }
         alertBox.innerHTML = `<strong>Mohon lengkapi isian berikut:</strong><ul>${result.errors
           .map((err) => `<li>${err}</li>`)
           .join("")}</ul>`;
@@ -122,8 +227,15 @@ function setupScreeningPage(form) {
       history.unshift(result);
       localStorage.setItem(STORAGE_HISTORY, JSON.stringify(history.slice(0, 10)));
 
-      window.location.href = "hasil.html";
+      // Jeda singkat agar transisi terasa halus
+      setTimeout(() => {
+        window.location.href = "hasil.html";
+      }, 420);
     } catch (err) {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalLabel;
+      }
       alertBox.textContent = "Terjadi kendala saat memproses skrining. Silakan coba lagi.";
       alertBox.style.display = "block";
     }
@@ -165,15 +277,19 @@ function renderResultPage() {
   const patternSummary = document.getElementById("patternSummary");
   if (patternSummary) patternSummary.textContent = assessment.patternSummary;
 
-  // Meteran Risiko Visual (tanpa metrik internal)
+  // Meteran Risiko Visual dengan animasi angka & bar
   const score = assessment.riskScorePercent ?? 0;
   const riskScoreText = document.getElementById("riskScoreText");
-  if (riskScoreText) riskScoreText.textContent = `${score}%`;
+  animateNumber(riskScoreText, score, "%", 850);
 
   const riskMeterFill = document.getElementById("riskMeterFill");
   if (riskMeterFill) {
-    riskMeterFill.style.width = `${Math.max(score, 4)}%`;
     riskMeterFill.className = `bar-fill fill-${levelLower}`;
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        riskMeterFill.style.width = `${Math.max(score, 4)}%`;
+      }, 80);
+    });
   }
 
   const riskMeterHint = document.getElementById("riskMeterHint");
@@ -187,7 +303,10 @@ function renderResultPage() {
     }
   }
 
-  // Catatan ramah bila ada nilai ekstrem (tanpa bahasa teknis)
+  // Distribusi Persentase Indikasi Gangguan Tidur (Tidak Ada, Insomnia, Sleep Apnea)
+  renderIndicationDistribution(assessment.probabilities || {}, assessment.dominantClass);
+
+  // Catatan ramah bila ada nilai ekstrem
   const scopeNotice = document.getElementById("scopeNotice");
   if (scopeNotice && !assessment.inScope) {
     scopeNotice.textContent =
@@ -211,6 +330,95 @@ function renderResultPage() {
   if (disclaimerBox) disclaimerBox.textContent = assessment.disclaimer;
 
   renderHistory();
+}
+
+function renderIndicationDistribution(probabilities, dominantClass) {
+  const stackedBar = document.getElementById("stackedDistributionBar");
+  const distContainer = document.getElementById("indicationDistribution");
+  if (!distContainer) return;
+
+  const pcts = normalizePercentages(probabilities);
+
+  const items = [
+    {
+      key: "Tidak Ada",
+      label: "Tidak Ada Gangguan",
+      pct: pcts["Tidak Ada"],
+      cardClass: "dist-healthy",
+      dotClass: "dot-healthy",
+      segClass: "seg-healthy",
+      fillClass: "fill-rendah",
+      desc: "Pola istirahat dan gaya hidup cenderung sehat."
+    },
+    {
+      key: "Insomnia",
+      label: "Indikasi Insomnia",
+      pct: pcts["Insomnia"],
+      cardClass: "dist-insomnia",
+      dotClass: "dot-insomnia",
+      segClass: "seg-insomnia",
+      fillClass: "fill-sedang",
+      desc: "Terkait tidur singkat, kurang pulas, atau stres tinggi."
+    },
+    {
+      key: "Sleep Apnea",
+      label: "Indikasi Sleep Apnea",
+      pct: pcts["Sleep Apnea"],
+      cardClass: "dist-apnea",
+      dotClass: "dot-apnea",
+      segClass: "seg-apnea",
+      fillClass: "fill-tinggi",
+      desc: "Terkait kualitas tidur rendah dan faktor berat badan."
+    }
+  ];
+
+  // Tentukan kategori dominan
+  let topKey = dominantClass;
+  if (!topKey) {
+    topKey = items.reduce((best, cur) => (cur.pct > best.pct ? cur : best), items[0]).key;
+  }
+
+  if (stackedBar) {
+    stackedBar.innerHTML = items
+      .map(
+        (item) =>
+          `<div class="stacked-seg ${item.segClass}" data-target-width="${item.pct}%" title="${item.label}: ${item.pct}%"></div>`
+      )
+      .join("");
+  }
+
+  distContainer.innerHTML = items
+    .map((item) => {
+      const isDom = item.key === topKey;
+      return `
+        <div class="dist-card ${item.cardClass} ${isDom ? "is-dominant" : ""}">
+          <div class="dist-top">
+            <span class="dist-title">
+              <span class="legend-dot ${item.dotClass}"></span>
+              ${item.label}
+            </span>
+            ${isDom ? `<span class="dominant-tag">Dominan</span>` : ""}
+          </div>
+          <div class="dist-pct" data-target-pct="${item.pct}">0%</div>
+          <div class="bar-track">
+            <div class="bar-fill ${item.fillClass}" data-target-width="${item.pct}%"></div>
+          </div>
+          <p class="dist-desc">${item.desc}</p>
+        </div>`;
+    })
+    .join("");
+
+  // Jalankan animasi count-up & transisi bilah setelah DOM terpasang
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      document.querySelectorAll("[data-target-width]").forEach((bar) => {
+        bar.style.width = bar.getAttribute("data-target-width");
+      });
+      document.querySelectorAll("[data-target-pct]").forEach((numEl) => {
+        animateNumber(numEl, Number(numEl.getAttribute("data-target-pct")), "%", 900);
+      });
+    }, 100);
+  });
 }
 
 function renderHistory() {

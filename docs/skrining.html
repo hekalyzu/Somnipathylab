@@ -19,29 +19,29 @@
   </header>
 
   <main class="container section">
-    <div class="card">
+    <div class="card animate-in">
       <h1>Kuesioner Skrining Pola Tidur</h1>
       <p class="subtitle">
-        Jawab 7 pertanyaan berikut sesuai kebiasaan Anda dalam beberapa minggu terakhir agar hasil analisis lebih akurat.
+        Jawab 7 pertanyaan berikut sesuai kebiasaan Anda dalam beberapa minggu terakhir agar hasil analisis lebih tepat.
       </p>
 
       <div id="validationAlert" class="alert-error" style="display:none;"></div>
 
       <form id="screeningForm" novalidate>
         <div class="form-grid">
-          <div class="form-group">
+          <div class="form-group animate-in delay-1">
             <label for="usia">1. Usia Anda saat ini (tahun)</label>
             <input type="number" id="usia" min="15" max="85" placeholder="Contoh: 22" required />
             <span class="field-hint">Masukkan angka usia antara 15 hingga 85 tahun.</span>
           </div>
 
-          <div class="form-group">
+          <div class="form-group animate-in delay-1">
             <label for="durasiTidur">2. Rata-rata lama tidur per malam (jam)</label>
             <input type="number" id="durasiTidur" step="0.1" min="1" max="16" placeholder="Contoh: 6.5" required />
             <span class="field-hint">Anjuran tidur dewasa umumnya 7 – 8 jam per malam.</span>
           </div>
 
-          <div class="form-group">
+          <div class="form-group animate-in delay-2">
             <label for="kualitasTidur">
               <span>3. Seberapa nyenyak tidur Anda?</span>
               <span class="slider-pill" id="kualitasTidurBadge">6 / 10 (Cukup)</span>
@@ -50,7 +50,7 @@
             <span class="field-hint">Geser ke kanan jika tidur terasa pulas dan bangun dalam kondisi segar.</span>
           </div>
 
-          <div class="form-group">
+          <div class="form-group animate-in delay-2">
             <label for="tingkatStres">
               <span>4. Tingkat stres harian Anda</span>
               <span class="slider-pill" id="tingkatStresBadge">6 / 10 (Sedang)</span>
@@ -59,13 +59,13 @@
             <span class="field-hint">1 berarti sangat tenang, 10 berarti merasa sangat terbebani atau stres berat.</span>
           </div>
 
-          <div class="form-group">
+          <div class="form-group animate-in delay-3">
             <label for="aktivitasFisik">5. Aktivitas fisik atau olahraga (menit/hari)</label>
             <input type="number" id="aktivitasFisik" min="0" max="300" placeholder="Contoh: 45" required />
             <span class="field-hint">Perkiraan waktu bergerak aktif atau berolahraga setiap hari.</span>
           </div>
 
-          <div class="form-group">
+          <div class="form-group animate-in delay-3">
             <label for="kategoriBmi">6. Kategori Berat Badan (BMI)</label>
             <select id="kategoriBmi" required>
               <option value="">-- Pilih Kategori Berat Badan --</option>
@@ -76,14 +76,14 @@
             <span class="field-hint">Pilih kategori yang paling sesuai dengan proporsi tinggi dan berat badan Anda.</span>
           </div>
 
-          <div class="form-group full-width">
+          <div class="form-group full-width animate-in delay-4">
             <label for="langkahHarian">7. Perkiraan jumlah langkah per hari</label>
             <input type="number" id="langkahHarian" min="0" max="50000" placeholder="Contoh: 8000" required />
             <span class="field-hint">Anda bisa memperkirakan dari aktivitas berjalan harian atau catatan aplikasi ponsel/jam tangan.</span>
           </div>
         </div>
 
-        <button type="submit" class="btn-primary">Lihat Hasil Skrining</button>
+        <button id="submitBtn" type="submit" class="btn-primary">Lihat Hasil Skrining</button>
       </form>
     </div>
   </main>

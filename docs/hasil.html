@@ -19,7 +19,7 @@
   </header>
 
   <main class="container section">
-    <div id="emptyState" class="card" style="display:none; text-align:center; padding:2.5rem 1.5rem;">
+    <div id="emptyState" class="card animate-in" style="display:none; text-align:center; padding:2.5rem 1.5rem;">
       <h2>Belum Ada Hasil Skrining</h2>
       <p class="subtitle">Anda belum mengisi kuesioner pola tidur. Lakukan skrining singkat terlebih dahulu untuk melihat hasil analisis Anda.</p>
       <a href="skrining.html" class="btn-primary">Mulai Skrining Sekarang</a>
@@ -27,7 +27,7 @@
 
     <div id="resultContent" style="display:none;">
       <!-- Ringkasan Utama -->
-      <div class="card">
+      <div class="card animate-in">
         <div class="card-header">
           <span id="riskBadge" class="badge">Kategori Risiko</span>
           <span id="resultTimestamp" class="timestamp-text"></span>
@@ -44,32 +44,46 @@
             <span><strong>Tingkat Indikasi Risiko Gangguan Tidur</strong></span>
             <strong id="riskScoreText">0%</strong>
           </div>
-          <div class="bar-track bar-track-lg">
-            <div id="riskMeterFill" class="bar-fill" style="width: 0%;"></div>
+          <div class="bar-track">
+            <div id="riskMeterFill" class="bar-fill"></div>
           </div>
           <span id="riskMeterHint" class="field-hint"></span>
         </div>
       </div>
 
+      <!-- Distribusi Persentase Indikasi Gangguan Tidur -->
+      <div class="card card-interactive animate-in delay-1">
+        <h2>Distribusi Persentase Indikasi Gangguan Tidur</h2>
+        <p class="subtitle">
+          Rincian kecenderungan pola tidur Anda pada masing-masing kategori untuk melihat indikasi yang paling dominan.
+        </p>
+
+        <!-- Bilah Proporsi Gabungan -->
+        <div id="stackedDistributionBar" class="stacked-bar" aria-label="Proporsi indikasi gangguan tidur"></div>
+
+        <!-- 3 Kartu Rincian: Tidak Ada, Insomnia, Sleep Apnea -->
+        <div id="indicationDistribution" class="dist-grid"></div>
+      </div>
+
       <!-- 3 Faktor Paling Berpengaruh -->
-      <div class="card">
+      <div class="card card-interactive reveal">
         <h2>3 Faktor Utama dari Kebiasaan Anda</h2>
         <p class="subtitle">Tiga aspek dari jawaban Anda yang paling berperan pada hasil skrining kali ini.</p>
         <ul id="topFactorsList" class="styled-list"></ul>
       </div>
 
       <!-- Rekomendasi Tindak Lanjut -->
-      <div class="card">
+      <div class="card card-interactive reveal">
         <h2>Saran Perbaikan untuk Anda</h2>
         <p class="subtitle">Langkah praktis yang bisa mulai Anda terapkan dalam rutinitas harian.</p>
         <ol id="recommendationsList" class="rec-list"></ol>
       </div>
 
       <!-- Disclaimer Medis -->
-      <div id="disclaimerBox" class="disclaimer-box"></div>
+      <div id="disclaimerBox" class="disclaimer-box reveal"></div>
 
       <!-- Riwayat Skrining -->
-      <div class="card">
+      <div class="card reveal">
         <div class="card-header">
           <div>
             <h2>Riwayat Skrining Anda</h2>
