@@ -1,0 +1,325 @@
+{
+  "model_info": {
+    "algorithm": "DecisionTreeClassifier",
+    "version": "3.0.0",
+    "dataset": "Dataset_Tidur_7Fitur_3Kelas.csv",
+    "total_samples": 616,
+    "features": [
+      "Usia",
+      "Durasi Tidur",
+      "Kualitas Tidur",
+      "Tingkat Aktivitas Fisik",
+      "Tingkat Stres",
+      "BMI_Enc",
+      "Langkah Harian"
+    ],
+    "classes": [
+      "Tidak Ada",
+      "Insomnia",
+      "Sleep Apnea"
+    ],
+    "metrics": {
+      "accuracy": 0.9839,
+      "precision_macro": 0.9902,
+      "recall_macro": 0.977,
+      "f1_macro": 0.9833,
+      "cv_5fold_mean": 0.9611,
+      "confusion_matrix_labels": [
+        "Tidak Ada",
+        "Insomnia",
+        "Sleep Apnea"
+      ],
+      "confusion_matrix": [
+        [
+          66,
+          0,
+          0
+        ],
+        [
+          1,
+          28,
+          0
+        ],
+        [
+          1,
+          0,
+          28
+        ]
+      ]
+    }
+  },
+  "feature_ranges": {
+    "Usia": {
+      "min": 18.0,
+      "max": 56.0
+    },
+    "Durasi Tidur": {
+      "min": 3.5,
+      "max": 8.5
+    },
+    "Kualitas Tidur": {
+      "min": 2.0,
+      "max": 10.0
+    },
+    "Tingkat Aktivitas Fisik": {
+      "min": 10.0,
+      "max": 120.0
+    },
+    "Tingkat Stres": {
+      "min": 2.0,
+      "max": 10.0
+    },
+    "BMI_Enc": {
+      "min": 0.0,
+      "max": 2.0
+    },
+    "Langkah Harian": {
+      "min": 3500.0,
+      "max": 18000.0
+    }
+  },
+  "feature_importances": {
+    "Usia": 0.0,
+    "Durasi Tidur": 0.2536,
+    "Kualitas Tidur": 0.335,
+    "Tingkat Aktivitas Fisik": 0.0147,
+    "Tingkat Stres": 0.1691,
+    "BMI_Enc": 0.2191,
+    "Langkah Harian": 0.0085
+  },
+  "tree": {
+    "type": "node",
+    "feature": "Kualitas Tidur",
+    "threshold": 7.0,
+    "left": {
+      "type": "node",
+      "feature": "BMI_Enc",
+      "threshold": 1.5,
+      "left": {
+        "type": "node",
+        "feature": "Tingkat Stres",
+        "threshold": 7.0,
+        "left": {
+          "type": "node",
+          "feature": "Durasi Tidur",
+          "threshold": 5.5,
+          "left": {
+            "type": "leaf",
+            "prediction": "Insomnia",
+            "probabilities": {
+              "Insomnia": 1.0,
+              "Sleep Apnea": 0.0,
+              "Tidak Ada": 0.0
+            },
+            "risk_score": 1.0,
+            "confidence": 1.0
+          },
+          "right": {
+            "type": "node",
+            "feature": "Langkah Harian",
+            "threshold": 8250.0,
+            "left": {
+              "type": "leaf",
+              "prediction": "Tidak Ada",
+              "probabilities": {
+                "Insomnia": 0.0417,
+                "Sleep Apnea": 0.25,
+                "Tidak Ada": 0.7083
+              },
+              "risk_score": 0.2917,
+              "confidence": 0.7083
+            },
+            "right": {
+              "type": "leaf",
+              "prediction": "Tidak Ada",
+              "probabilities": {
+                "Insomnia": 0.0,
+                "Sleep Apnea": 0.0,
+                "Tidak Ada": 1.0
+              },
+              "risk_score": 0.0,
+              "confidence": 1.0
+            }
+          }
+        },
+        "right": {
+          "type": "node",
+          "feature": "Durasi Tidur",
+          "threshold": 7.5,
+          "left": {
+            "type": "leaf",
+            "prediction": "Insomnia",
+            "probabilities": {
+              "Insomnia": 1.0,
+              "Sleep Apnea": 0.0,
+              "Tidak Ada": 0.0
+            },
+            "risk_score": 1.0,
+            "confidence": 1.0
+          },
+          "right": {
+            "type": "node",
+            "feature": "Kualitas Tidur",
+            "threshold": 5.0,
+            "left": {
+              "type": "leaf",
+              "prediction": "Insomnia",
+              "probabilities": {
+                "Insomnia": 1.0,
+                "Sleep Apnea": 0.0,
+                "Tidak Ada": 0.0
+              },
+              "risk_score": 1.0,
+              "confidence": 1.0
+            },
+            "right": {
+              "type": "leaf",
+              "prediction": "Tidak Ada",
+              "probabilities": {
+                "Insomnia": 0.0,
+                "Sleep Apnea": 0.0,
+                "Tidak Ada": 1.0
+              },
+              "risk_score": 0.0,
+              "confidence": 1.0
+            }
+          }
+        }
+      },
+      "right": {
+        "type": "node",
+        "feature": "Durasi Tidur",
+        "threshold": 5.5,
+        "left": {
+          "type": "node",
+          "feature": "Tingkat Stres",
+          "threshold": 5.0,
+          "left": {
+            "type": "node",
+            "feature": "Tingkat Aktivitas Fisik",
+            "threshold": 65.5,
+            "left": {
+              "type": "leaf",
+              "prediction": "Sleep Apnea",
+              "probabilities": {
+                "Insomnia": 0.0,
+                "Sleep Apnea": 1.0,
+                "Tidak Ada": 0.0
+              },
+              "risk_score": 1.0,
+              "confidence": 1.0
+            },
+            "right": {
+              "type": "leaf",
+              "prediction": "Insomnia",
+              "probabilities": {
+                "Insomnia": 1.0,
+                "Sleep Apnea": 0.0,
+                "Tidak Ada": 0.0
+              },
+              "risk_score": 1.0,
+              "confidence": 1.0
+            }
+          },
+          "right": {
+            "type": "leaf",
+            "prediction": "Insomnia",
+            "probabilities": {
+              "Insomnia": 1.0,
+              "Sleep Apnea": 0.0,
+              "Tidak Ada": 0.0
+            },
+            "risk_score": 1.0,
+            "confidence": 1.0
+          }
+        },
+        "right": {
+          "type": "node",
+          "feature": "Durasi Tidur",
+          "threshold": 7.5,
+          "left": {
+            "type": "node",
+            "feature": "Tingkat Stres",
+            "threshold": 7.0,
+            "left": {
+              "type": "leaf",
+              "prediction": "Sleep Apnea",
+              "probabilities": {
+                "Insomnia": 0.0,
+                "Sleep Apnea": 1.0,
+                "Tidak Ada": 0.0
+              },
+              "risk_score": 1.0,
+              "confidence": 1.0
+            },
+            "right": {
+              "type": "leaf",
+              "prediction": "Sleep Apnea",
+              "probabilities": {
+                "Insomnia": 0.2222,
+                "Sleep Apnea": 0.7778,
+                "Tidak Ada": 0.0
+              },
+              "risk_score": 1.0,
+              "confidence": 0.7778
+            }
+          },
+          "right": {
+            "type": "leaf",
+            "prediction": "Sleep Apnea",
+            "probabilities": {
+              "Insomnia": 0.0,
+              "Sleep Apnea": 1.0,
+              "Tidak Ada": 0.0
+            },
+            "risk_score": 1.0,
+            "confidence": 1.0
+          }
+        }
+      }
+    },
+    "right": {
+      "type": "node",
+      "feature": "Durasi Tidur",
+      "threshold": 5.5,
+      "left": {
+        "type": "node",
+        "feature": "Tingkat Stres",
+        "threshold": 5.0,
+        "left": {
+          "type": "leaf",
+          "prediction": "Tidak Ada",
+          "probabilities": {
+            "Insomnia": 0.0,
+            "Sleep Apnea": 0.0,
+            "Tidak Ada": 1.0
+          },
+          "risk_score": 0.0,
+          "confidence": 1.0
+        },
+        "right": {
+          "type": "leaf",
+          "prediction": "Insomnia",
+          "probabilities": {
+            "Insomnia": 1.0,
+            "Sleep Apnea": 0.0,
+            "Tidak Ada": 0.0
+          },
+          "risk_score": 1.0,
+          "confidence": 1.0
+        }
+      },
+      "right": {
+        "type": "leaf",
+        "prediction": "Tidak Ada",
+        "probabilities": {
+          "Insomnia": 0.0,
+          "Sleep Apnea": 0.0,
+          "Tidak Ada": 1.0
+        },
+        "risk_score": 0.0,
+        "confidence": 1.0
+      }
+    }
+  }
+}

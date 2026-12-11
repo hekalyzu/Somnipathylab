@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuesioner Skrining — Somnipathy.Lab</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-flex">
+      <a href="index.html" class="brand">Somnipathy<span>.Lab</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="skrining.html" class="active">Mulai Skrining</a>
+        <a href="hasil.html">Hasil Terakhir</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div class="card">
+      <h1>Kuesioner Skrining Pola Tidur</h1>
+      <p class="subtitle">
+        Jawab 7 pertanyaan berikut sesuai kebiasaan Anda dalam beberapa minggu terakhir agar hasil analisis lebih akurat.
+      </p>
+
+      <div id="validationAlert" class="alert-error" style="display:none;"></div>
+
+      <form id="screeningForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="usia">1. Usia Anda saat ini (tahun)</label>
+            <input type="number" id="usia" min="15" max="85" placeholder="Contoh: 22" required />
+            <span class="field-hint">Masukkan angka usia antara 15 hingga 85 tahun.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="durasiTidur">2. Rata-rata lama tidur per malam (jam)</label>
+            <input type="number" id="durasiTidur" step="0.1" min="1" max="16" placeholder="Contoh: 6.5" required />
+            <span class="field-hint">Anjuran tidur dewasa umumnya 7 – 8 jam per malam.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="kualitasTidur">
+              <span>3. Seberapa nyenyak tidur Anda?</span>
+              <span class="slider-pill" id="kualitasTidurBadge">6 / 10 (Cukup)</span>
+            </label>
+            <input type="range" id="kualitasTidur" min="1" max="10" value="6" />
+            <span class="field-hint">Geser ke kanan jika tidur terasa pulas dan bangun dalam kondisi segar.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="tingkatStres">
+              <span>4. Tingkat stres harian Anda</span>
+              <span class="slider-pill" id="tingkatStresBadge">6 / 10 (Sedang)</span>
+            </label>
+            <input type="range" id="tingkatStres" min="1" max="10" value="6" />
+            <span class="field-hint">1 berarti sangat tenang, 10 berarti merasa sangat terbebani atau stres berat.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="aktivitasFisik">5. Aktivitas fisik atau olahraga (menit/hari)</label>
+            <input type="number" id="aktivitasFisik" min="0" max="300" placeholder="Contoh: 45" required />
+            <span class="field-hint">Perkiraan waktu bergerak aktif atau berolahraga setiap hari.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="kategoriBmi">6. Kategori Berat Badan (BMI)</label>
+            <select id="kategoriBmi" required>
+              <option value="">-- Pilih Kategori Berat Badan --</option>
+              <option value="Berat Badan Kurang">Berat Badan Kurang (Underweight)</option>
+              <option value="Normal">Berat Badan Ideal (Normal)</option>
+              <option value="Kelebihan Berat Badan">Kelebihan Berat Badan (Overweight / Obesitas)</option>
+            </select>
+            <span class="field-hint">Pilih kategori yang paling sesuai dengan proporsi tinggi dan berat badan Anda.</span>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="langkahHarian">7. Perkiraan jumlah langkah per hari</label>
+            <input type="number" id="langkahHarian" min="0" max="50000" placeholder="Contoh: 8000" required />
+            <span class="field-hint">Anda bisa memperkirakan dari aktivitas berjalan harian atau catatan aplikasi ponsel/jam tangan.</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Lihat Hasil Skrining</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Somnipathy.Lab &bull; Layanan Skrining Awal Kualitas &amp; Pola Tidur &bull; Bukan Pengganti Diagnosis Medis
+  </footer>
+
+  <script src="js/knowledge_base.js"></script>
+  <script src="js/somnipathy_agent.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

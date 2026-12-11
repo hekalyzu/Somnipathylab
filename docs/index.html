@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Somnipathy.Lab — Cek Risiko Gangguan Tidur</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-flex">
+      <a href="index.html" class="brand">Somnipathy<span>.Lab</span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Beranda</a>
+        <a href="skrining.html">Mulai Skrining</a>
+        <a href="hasil.html">Hasil Terakhir</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div id="systemStatusBadge" class="hero-pill pill-loading">
+          <span class="dot"></span> Menyiapkan layanan skrining...
+        </div>
+        <h1>Kenali Kualitas &amp; Risiko Gangguan Tidur Anda Sejak Dini</h1>
+        <p>
+          Jawab 7 pertanyaan singkat mengenai kebiasaan tidur dan aktivitas harian Anda untuk mengetahui tingkat risiko <strong>Insomnia</strong> maupun <strong>Sleep Apnea</strong> beserta saran perbaikan yang praktis.
+        </p>
+        <div class="hero-actions">
+          <a href="skrining.html" class="btn-primary">Mulai Skrining Sekarang</a>
+          <a href="hasil.html" class="btn-outline-light">Lihat Hasil Terakhir</a>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <h3>Cara Kerja Skrining</h3>
+        <div class="step-mini">
+          <span class="step-num">1</span>
+          <div>
+            <strong>Isi 7 Pertanyaan Singkat</strong>
+            <span>Cukup masukkan kebiasaan tidur, tingkat stres, aktivitas fisik, dan kategori BMI.</span>
+          </div>
+        </div>
+        <div class="step-mini">
+          <span class="step-num">2</span>
+          <div>
+            <strong>Analisis Pola Otomatis</strong>
+            <span>Sistem memetakan kombinasi gaya hidup Anda secara cepat dan privat di perangkat Anda.</span>
+          </div>
+        </div>
+        <div class="step-mini">
+          <span class="step-num">3</span>
+          <div>
+            <strong>Terima Panduan Personal</strong>
+            <span>Lihat tingkat risiko, 3 faktor utama yang berpengaruh, serta langkah perbaikan harian.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container section">
+    <div id="systemErrorNotice" class="alert-warning" style="display:none;"></div>
+
+    <div class="card">
+      <h2>Apa yang Dapat Dideteksi?</h2>
+      <p class="subtitle">
+        Skrining awal ini membantu memetakan kebiasaan tidur Anda ke dalam tiga gambaran pola berikut:
+      </p>
+      <div class="feature-grid">
+        <div class="feature-box box-healthy">
+          <h3>Pola Tidur Sehat</h3>
+          <p>Durasi istirahat mencukupi, kualitas tidur terasa menyegarkan, dan beban gaya hidup harian relatif seimbang.</p>
+        </div>
+        <div class="feature-box box-insomnia">
+          <h3>Kecenderungan Insomnia</h3>
+          <p>Berkaitan dengan durasi tidur yang singkat, kualitas istirahat yang kurang nyenyak, atau tekanan stres yang tinggi.</p>
+        </div>
+        <div class="feature-box box-apnea">
+          <h3>Kecenderungan Sleep Apnea</h3>
+          <p>Sering ditandai dengan kualitas tidur yang terasa kurang pulas meski durasi tidur cukup, terutama bila disertai berat badan berlebih.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Mengapa Menggunakan Somnipathy.Lab?</h2>
+      <div class="feature-grid" style="margin-top:1rem;">
+        <div class="feature-box">
+          <h3>Cepat &amp; Tanpa Alat Khusus</h3>
+          <p>Selesai dalam kurang dari 1 menit menggunakan informasi gaya hidup sehari-hari tanpa alat medis.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Privasi Tetap Terjaga</h3>
+          <p>Jawaban dan riwayat skrining hanya tersimpan di perangkat Anda sendiri dan tidak dibagikan ke pihak lain.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Rekomendasi Jelas &amp; Praktis</h3>
+          <p>Dilengkapi sorotan 3 faktor utama dan langkah sederhana untuk membantu memperbaiki kualitas tidur.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer-box">
+      <strong>Catatan Penting:</strong> Somnipathy.Lab dirancang sebagai alat bantu edukasi dan skrining awal, bukan pengganti pemeriksaan atau diagnosis dokter. Bila keluhan tidur mengganggu aktivitas sehari-hari, segera konsultasikan dengan tenaga kesehatan profesional.
+    </div>
+  </main>
+
+  <footer class="footer">
+    Somnipathy.Lab &bull; Layanan Skrining Awal Kualitas &amp; Pola Tidur &bull; Bukan Pengganti Diagnosis Medis
+  </footer>
+
+  <script src="js/knowledge_base.js"></script>
+  <script src="js/somnipathy_agent.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

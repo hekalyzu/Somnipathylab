@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hasil Skrining — Somnipathy.Lab</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-flex">
+      <a href="index.html" class="brand">Somnipathy<span>.Lab</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="skrining.html">Mulai Skrining</a>
+        <a href="hasil.html" class="active">Hasil Terakhir</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div id="emptyState" class="card" style="display:none; text-align:center; padding:2.5rem 1.5rem;">
+      <h2>Belum Ada Hasil Skrining</h2>
+      <p class="subtitle">Anda belum mengisi kuesioner pola tidur. Lakukan skrining singkat terlebih dahulu untuk melihat hasil analisis Anda.</p>
+      <a href="skrining.html" class="btn-primary">Mulai Skrining Sekarang</a>
+    </div>
+
+    <div id="resultContent" style="display:none;">
+      <!-- Ringkasan Utama -->
+      <div class="card">
+        <div class="card-header">
+          <span id="riskBadge" class="badge">Kategori Risiko</span>
+          <span id="resultTimestamp" class="timestamp-text"></span>
+        </div>
+
+        <h1 id="patternBadge" style="margin-top:0.25rem;">Pola Tidur Anda</h1>
+        <p id="patternSummary" class="subtitle" style="margin-bottom:1rem;"></p>
+
+        <div id="scopeNotice" class="alert-warning" style="display:none;"></div>
+
+        <!-- Meteran Risiko Visual -->
+        <div class="risk-meter-card">
+          <div class="bar-label-row">
+            <span><strong>Tingkat Indikasi Risiko Gangguan Tidur</strong></span>
+            <strong id="riskScoreText">0%</strong>
+          </div>
+          <div class="bar-track bar-track-lg">
+            <div id="riskMeterFill" class="bar-fill" style="width: 0%;"></div>
+          </div>
+          <span id="riskMeterHint" class="field-hint"></span>
+        </div>
+      </div>
+
+      <!-- 3 Faktor Paling Berpengaruh -->
+      <div class="card">
+        <h2>3 Faktor Utama dari Kebiasaan Anda</h2>
+        <p class="subtitle">Tiga aspek dari jawaban Anda yang paling berperan pada hasil skrining kali ini.</p>
+        <ul id="topFactorsList" class="styled-list"></ul>
+      </div>
+
+      <!-- Rekomendasi Tindak Lanjut -->
+      <div class="card">
+        <h2>Saran Perbaikan untuk Anda</h2>
+        <p class="subtitle">Langkah praktis yang bisa mulai Anda terapkan dalam rutinitas harian.</p>
+        <ol id="recommendationsList" class="rec-list"></ol>
+      </div>
+
+      <!-- Disclaimer Medis -->
+      <div id="disclaimerBox" class="disclaimer-box"></div>
+
+      <!-- Riwayat Skrining -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Riwayat Skrining Anda</h2>
+            <p class="subtitle" style="margin-bottom:0;">Tersimpan secara lokal di browser perangkat ini.</p>
+          </div>
+          <button id="clearHistoryBtn" type="button" class="btn-secondary">Hapus Riwayat</button>
+        </div>
+        <ul id="historyList" class="styled-list"></ul>
+        <div style="margin-top:1.25rem;">
+          <a href="skrining.html" class="btn-primary">Lakukan Skrining Ulang</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Somnipathy.Lab &bull; Layanan Skrining Awal Kualitas &amp; Pola Tidur &bull; Bukan Pengganti Diagnosis Medis
+  </footer>
+
+  <script src="js/knowledge_base.js"></script>
+  <script src="js/somnipathy_agent.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
