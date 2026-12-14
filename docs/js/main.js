@@ -154,6 +154,118 @@ async function checkSystemReadiness() {
   }
 }
 
+// Kalkulator BMI Mini di halaman skrining
+function setupBmiCalculator() {
+  const toggleBtn = document.getElementById("toggleBmiCalcBtn");
+  const toggleText = document.getElementById("toggleBmiCalcText");
+  const drawer = document.getElementById("bmiCalcDrawer");
+  const heightInput = document.getElementById("tinggiBadan");
+  const weightInput = document.getElementById("beratBadan");
+  const previewBox = document.getElementById("bmiPreviewBox");
+  const bmiSelect = document.getElementById("kategoriBmi");
+
+  if (!toggleBtn || !drawer || !heightInput || !weightInput || !previewBox || !bmiSelect) {
+    return () => {};
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    const isOpen = drawer.classList.toggle("is-open");
+    toggleBtn.classList.toggle("is-open", isOpen);
+    toggleBtn.setAttribute("aria-expanded", String(isOpen));
+    drawer.setAttribute("aria-hidden", String(!isOpen));
+    if (toggleText) {
+      toggleText.textContent = isOpen ? "Tutup Kalkulator" : "Hitung BMI";
+    }
+    if (isOpen && !heightInput.value) {
+      setTimeout(() => heightInput.focus(), 180);
+    }
+  });
+
+  const flashSelect = () => {
+    bmiSelect.classList.remove("select-updated");
+    void bmiSelect.offsetWidth;
+    bmiSelect.classList.add("select-updated");
+  };
+
+  const calculateAndSync = (shouldFlash = true) => {
+    const hVal = heightInput.value.trim();
+    const wVal = weightInput.value.trim();
+
+    if (!hVal || !wVal) {
+      previewBox.innerHTML = `<span class="bmi-placeholder-text">Isi tinggi dan berat badan di atas untuk menghitung BMI dan memilih kategori secara otomatis.</span>`;
+      return;
+    }
+
+    const heightCm = Number(hVal);
+    const weightKg = Number(wVal);
+
+    if (
+      Number.isNaN(heightCm) ||
+      Number.isNaN(weightKg) ||
+      heightCm < 100 ||
+      heightCm > 250 ||
+      weightKg < 25 ||
+      weightKg > 300
+    ) {
+      previewBox.innerHTML = `<span class="bmi-placeholder-text">Masukkan tinggi (100–250 cm) dan berat (25–300 kg) yang valid.</span>`;
+      return;
+    }
+
+    const heightM = heightCm / 100;
+    const bmi = weightKg / (heightM * heightM);
+    const bmiFormatted = bmi.toFixed(1).replace(".", ",");
+
+    let categoryValue = "Normal";
+    let categoryLabel = "Berat Badan Ideal (Normal)";
+    let pillClass = "bmi-cat-normal";
+
+    if (bmi < 18.5) {
+      categoryValue = "Berat Badan Kurang";
+      categoryLabel = "Berat Badan Kurang";
+      pillClass = "bmi-cat-under";
+    } else if (bmi >= 25.0) {
+      categoryValue = "Kelebihan Berat Badan";
+      categoryLabel = "Kelebihan Berat Badan";
+      pillClass = "bmi-cat-over";
+    }
+
+    let markerPct = 50;
+    if (bmi < 18.5) {
+      markerPct = ((Math.max(bmi, 14) - 14) / (18.5 - 14)) * 28;
+    } else if (bmi < 25.0) {
+      markerPct = 28 + ((bmi - 18.5) / (25.0 - 18.5)) * 34;
+    } else {
+      markerPct = 62 + ((Math.min(bmi, 33) - 25.0) / (33 - 25.0)) * 38;
+    }
+    markerPct = Math.max(4, Math.min(96, markerPct));
+
+    previewBox.innerHTML = `
+      <div class="bmi-result-header">
+        <span class="bmi-score-value">BMI Anda: ${bmiFormatted} kg/m²</span>
+        <span class="bmi-cat-pill ${pillClass}">${categoryLabel}</span>
+      </div>
+      <div class="bmi-scale-track">
+        <span class="bmi-scale-marker" style="left: ${markerPct.toFixed(1)}%;"></span>
+      </div>
+      <div class="bmi-scale-labels">
+        <span>Kurang (&lt;18,5)</span>
+        <span>Ideal (18,5–24,9)</span>
+        <span>Berlebih (&ge;25)</span>
+      </div>
+    `;
+
+    if (bmiSelect.value !== categoryValue) {
+      bmiSelect.value = categoryValue;
+      if (shouldFlash) flashSelect();
+    }
+  };
+
+  heightInput.addEventListener("input", () => calculateAndSync(true));
+  weightInput.addEventListener("input", () => calculateAndSync(true));
+
+  return () => calculateAndSync(false);
+}
+
 function setupScreeningPage(form) {
   const alertBox = document.getElementById("validationAlert");
   const submitBtn = document.getElementById("submitBtn");
@@ -161,6 +273,7 @@ function setupScreeningPage(form) {
   const kualitasBadge = document.getElementById("kualitasTidurBadge");
   const stresSlider = document.getElementById("tingkatStres");
   const stresBadge = document.getElementById("tingkatStresBadge");
+  const syncBmiBeforeSubmit = setupBmiCalculator();
 
   const popBadge = (el) => {
     if (!el) return;
@@ -188,6 +301,7 @@ function setupScreeningPage(form) {
     e.preventDefault();
     alertBox.style.display = "none";
     alertBox.innerHTML = "";
+    syncBmiBeforeSubmit();
 
     const rawInput = {
       "Usia": document.getElementById("usia").value,
